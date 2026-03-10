@@ -1,0 +1,29 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  showCta?: boolean;
+}
+
+const { title, description, showCta = false } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="container">
+    <div class="two-col">
+      <div class="main-content">
+        <slot />
+      </div>
+      <Sidebar showCta={showCta} />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .main-content {
+    min-width: 0; /* prevent grid blowout */
+  }
+</style>

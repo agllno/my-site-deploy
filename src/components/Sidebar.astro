@@ -1,0 +1,156 @@
+---
+interface Props {
+  showCta?: boolean;
+}
+
+const { showCta = false } = Astro.props;
+
+const socialLinks = [
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/', icon: '🔗' },
+  { label: 'GitHub', href: 'https://github.com/', icon: '💻' },
+  { label: 'X', href: 'https://x.com/', icon: '🐦' },
+];
+---
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-sticky">
+    <h2 class="sidebar-title">About me</h2>
+    <div class="sidebar-bio">
+      <div class="avatar-wrap">
+        <img
+          src="/My-Photo.jpeg"
+          alt="Agnello Noronha"
+          class="avatar"
+          width="80"
+          height="80"
+          id="sidebar-avatar"
+        />
+      </div>
+      <p class="bio-text">
+        Hey, I'm <strong>Agnello</strong>. I'm a developer who loves building elegant web
+        experiences and sharing what I learn along the way.
+      </p>
+    </div>
+
+    {showCta && (
+      <div class="sidebar-cta">
+        <p class="cta-text">I'm open to new opportunities and collaborations. If you'd like to work together:</p>
+        <a href="mailto:hello@example.com" class="btn btn-primary" id="sidebar-cta-btn">
+          Let's talk
+        </a>
+      </div>
+    )}
+
+    <hr class="sidebar-divider" />
+
+    <ul class="social-links" id="social-links">
+      {socialLinks.map(link => (
+        <li>
+          <a href={link.href} class="social-link" target="_blank" rel="noopener noreferrer" id={`social-${link.label.toLowerCase()}`}>
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</aside>
+
+<style>
+  .sidebar {
+    position: relative;
+  }
+
+  .sidebar-sticky {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+  }
+
+  .sidebar-title {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-bottom: 1.25rem;
+  }
+
+  .sidebar-bio {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .avatar-wrap {
+    flex-shrink: 0;
+  }
+
+  .avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .avatar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.15);
+  }
+
+  .bio-text {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 0;
+  }
+
+  .sidebar-cta {
+    margin-bottom: 1.25rem;
+  }
+
+  .cta-text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .sidebar-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.25rem 0;
+  }
+
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    list-style: none;
+  }
+
+  .social-links li:not(:last-child)::after {
+    content: '·';
+    margin-left: 0.5rem;
+    color: var(--text-light);
+  }
+
+  .social-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .social-link:hover {
+    text-decoration-color: var(--text);
+    color: var(--text);
+  }
+
+  @media (max-width: 768px) {
+    .sidebar-sticky {
+      position: static;
+    }
+  }
+</style>

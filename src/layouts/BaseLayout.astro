@@ -1,0 +1,57 @@
+---
+import Nav from '../components/Nav.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Personal website and blog of Agnello Noronha' } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} | Agnello Noronha</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <p class="footer-text">
+          © {new Date().getFullYear()} Agnello Noronha · Built with
+          <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 0;
+    margin-top: 2rem;
+  }
+
+  .footer-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin: 0;
+  }
+
+  .footer-text a {
+    color: var(--accent);
+    font-weight: 500;
+  }
+</style>

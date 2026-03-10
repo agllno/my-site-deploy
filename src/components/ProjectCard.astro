@@ -1,0 +1,91 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href?: string;
+  current?: boolean;
+  tags?: string[];
+}
+
+const { title, description, href, current = false, tags = [] } = Astro.props;
+---
+
+<li class="project-item">
+  <div class="project-content">
+    <div class="project-header">
+      {href ? (
+        <a href={href} class="project-title-link" target="_blank" rel="noopener noreferrer">
+          <strong class="project-title">{title}</strong>
+        </a>
+      ) : (
+        <strong class="project-title">{title}</strong>
+      )}
+      {current && <span class="badge-current">(Current)</span>}
+      <span class="project-colon">:</span>
+    </div>
+    <span class="project-desc">{description}</span>
+    {tags.length > 0 && (
+      <div class="project-tags">
+        {tags.map(tag => <span class="tag">{tag}</span>)}
+      </div>
+    )}
+  </div>
+</li>
+
+<style>
+  .project-item {
+    padding: 0.35rem 0;
+    line-height: 1.65;
+    list-style-type: square;
+  }
+
+  .project-item::marker {
+    color: var(--text-muted);
+    font-size: 0.8em;
+  }
+
+  .project-header {
+    display: inline;
+  }
+
+  .project-title {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .project-title-link {
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .project-title-link:hover {
+    text-decoration-color: var(--text);
+    color: var(--text);
+  }
+
+  .badge-current {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.9rem;
+    margin-left: 0.25rem;
+  }
+
+  .project-colon {
+    color: var(--text);
+    margin-right: 0.25rem;
+  }
+
+  .project-desc {
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+  }
+</style>

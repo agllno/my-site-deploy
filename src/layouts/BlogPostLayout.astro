@@ -1,0 +1,95 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    pubDate: string;
+    tags?: string[];
+  };
+}
+
+const { frontmatter } = Astro.props;
+const pubDate = new Date(frontmatter.pubDate);
+
+const formattedDate = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={frontmatter.title} description={frontmatter.description}>
+  <div class="container">
+    <div class="two-col">
+      <article class="blog-post">
+        <header class="post-header animate-in">
+          <a href="/blog" class="back-link" id="post-back-link">← Back to blog</a>
+          <time class="post-date" datetime={pubDate.toISOString()}>
+            {formattedDate}
+          </time>
+          <h1 class="post-title">{frontmatter.title}</h1>
+          <p class="post-description">{frontmatter.description}</p>
+          {frontmatter.tags && frontmatter.tags.length > 0 && (
+            <div class="tags">
+              {frontmatter.tags.map((tag: string) => <span class="tag">{tag}</span>)}
+            </div>
+          )}
+        </header>
+        <div class="prose animate-in animate-in-delay-1">
+          <slot />
+        </div>
+      </article>
+      <Sidebar showCta={true} />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .blog-post {
+    min-width: 0;
+  }
+
+  .post-header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+    transition: color 0.2s ease;
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  .post-date {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 450;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .post-title {
+    font-size: 2.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .post-description {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+</style>

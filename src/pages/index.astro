@@ -1,0 +1,93 @@
+---
+import TwoColumnLayout from '../layouts/TwoColumnLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+---
+
+<TwoColumnLayout title="Portfolio" showCta={true}>
+  <div class="hero animate-in" id="hero">
+    <h1 class="hero-title">Portfolio</h1>
+    <p class="hero-tagline">
+      I build things for the web and love sharing what I learn. Currently exploring
+      new technologies and documenting my journey through
+      <a href="/blog">writing</a>.
+    </p>
+    <a href="mailto:hello@example.com" class="btn btn-primary" id="hero-cta">
+      Let's talk
+    </a>
+  </div>
+
+  <section class="section animate-in animate-in-delay-1" id="projects-section">
+    <h2 class="section-title">Projects</h2>
+    <ul class="project-list">
+      <ProjectCard
+        title="Personal Website"
+        description="This very site! Built with Astro, featuring a blog section for documenting my learnings and a clean, editorial design aesthetic."
+        current={true}
+        tags={['Astro', 'CSS', 'Markdown']}
+      />
+      <ProjectCard
+        title="E-Commerce Dashboard"
+        description="A full-stack dashboard application with real-time analytics, inventory management, and order tracking capabilities."
+        href="https://github.com/"
+        tags={['React', 'Node.js', 'PostgreSQL']}
+      />
+      <ProjectCard
+        title="Weather App"
+        description="A beautiful weather application with location-based forecasts, interactive maps, and severe weather alerts."
+        href="https://github.com/"
+        tags={['TypeScript', 'API', 'CSS']}
+      />
+      <ProjectCard
+        title="Task Management Tool"
+        description="A productivity app with drag-and-drop Kanban boards, team collaboration features, and automated workflows."
+        href="https://github.com/"
+        tags={['Vue.js', 'Firebase']}
+      />
+    </ul>
+  </section>
+
+  <section class="section animate-in animate-in-delay-2" id="learning-section">
+    <h2 class="section-title">Learning</h2>
+    <p>
+      I believe in learning in public. Check out my <a href="/blog">blog</a> where I
+      write about web development, software engineering, and everything I'm currently exploring.
+    </p>
+  </section>
+</TwoColumnLayout>
+
+<style>
+  .hero {
+    margin-bottom: 3rem;
+  }
+
+  .hero-title {
+    font-size: 2.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-tagline {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    max-width: 560px;
+  }
+
+  .hero-tagline a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
+  }
+
+  .hero-tagline a:hover {
+    text-decoration-color: var(--text);
+  }
+
+  .project-list {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+</style>
